@@ -1,0 +1,24 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "msw-mcp-api-key",
+      "description": "MSW MCP API 키",
+      "password": true
+    }
+  ],
+  "servers": {
+    "msw-maker-mcp": {
+      "type": "stdio",
+      "command": "/Applications/MapleStory Worlds.app/Contents/MacOS/MakerMCP",
+      "args": []
+    },
+    "msw-mcp": {
+      "type": "http",
+      "url": "https://msw-mcp.nexon.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:msw-mcp-api-key}"
+      }
+    }
+  }
+}
