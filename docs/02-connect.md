@@ -1,11 +1,12 @@
 # 2. Copilot과 메이커 연결
 
-월드 파일을 내 컴퓨터로 내려받고, Copilot이 메이커를 다룰 수 있게 MCP를 연결합니다. MCP는 AI가 다른 프로그램을 쓸 수 있게 이어 주는 통로입니다.
+월드 파일을 내 컴퓨터로 내려받고, Copilot이 메이커를 다룰 수 있게 연결합니다. 순서를 바꾸지 않습니다.
 
 | 이름 | 하는 일 |
 | --- | --- |
-| msw-maker-mcp | 내 컴퓨터의 메이커 작업 도구를 Copilot에게 줍니다 |
-| msw-mcp | 월드 제작에 필요한 도구와 정보를 줍니다. API 키가 필요합니다 |
+| msw-maker-mcp | Copilot이 내 메이커를 보고 실행하게 해 줍니다 |
+| msw-mcp | Copilot이 MSW 사용법을 찾아보게 해 줍니다. API 키가 필요합니다 |
+| AI 스킬 셋 | Copilot에게 맵과 스크립트 고치는 방법을 알려 줍니다 |
 
 ## 1) 백업하기
 
@@ -13,38 +14,64 @@
 
 ## 2) 로컬 워크스페이스 켜기
 
-1. 메이커에서 **Workspace - WorldConfig - LocalWorkspace**를 켭니다. 그룹 월드는 그룹장이나 매니저가 처음 켭니다.
-2. 월드 파일을 저장할 빈 폴더를 고릅니다.
-3. **WorldConfig - LocalWorkspace - UseExtendedScriptFormat**을 켭니다.
-
-> **주의**: UseExtendedScriptFormat은 미리보기 기능이고, 켠 뒤에는 이것만 따로 끌 수 없습니다. 그래서 1)번 백업을 먼저 합니다.
+1. 빈 폴더를 하나 만듭니다. 폴더 이름은 영어로 합니다.
+2. 메이커의 **Workspace** 창에서 **WorldConfig**를 누릅니다.
+3. **Property** 창에서 **LocalWorkspace**를 켜고, 만들어 둔 빈 폴더를 고릅니다. 그룹 월드는 그룹장이나 매니저가 처음 켭니다.
+4. 그 아래 **UseExtendedScriptFormat**이 켜져 있는지 봅니다. 자동으로 켜지고 회색으로 보이면 맞습니다.
+5. 폴더를 열어 `map`, `ui`, `Global` 같은 폴더가 생겼는지 확인합니다.
 
 ## 3) API 키 받기
 
-[MSW MCP 공식 문서](https://maplestoryworlds-creators.nexon.com/ko/docs/?postId=1368)를 보고 API 키를 발급받습니다. 키는 비밀번호와 같습니다. 파일에 적지 않고 5)번에서 VS Code가 물어볼 때만 입력합니다.
+1. [MSW WorldInsight](https://maplestoryworlds-insight.nexon.com/credentials/api-keys)에 메이커와 같은 넥슨 계정으로 로그인합니다.
+2. 왼쪽 메뉴에서 **PERSONAL - Credentials - API KEY**를 누릅니다.
+3. 오른쪽 위 **+Generate**를 누르고 **MCP**를 골라 키를 만듭니다.
+4. 키를 복사합니다. 연결이 끝날 때까지 이 창을 닫지 않습니다.
 
-> **확인 필요**: 키 발급 화면과 순서를 직접 해 보고 이곳에 적습니다.
+키는 비밀번호와 같습니다. 친구에게 보내거나 채팅에 붙이지 않습니다.
 
-## 4) 설정 파일 넣기
+## 4) MCP 서버 연결하기
 
-1. VS Code에서 **File - Open Folder**로 2)번에서 고른 폴더를 엽니다.
-2. 폴더 안에 `.vscode` 폴더를 만들고 그 안에 `mcp.json` 파일을 만듭니다.
-3. 내 컴퓨터에 맞는 내용을 그대로 붙여 넣고 저장합니다: [Windows](../templates/mcp.windows.json) / [macOS](../templates/mcp.macos.json)
-4. 폴더 안에 `.github` 폴더를 만들고 [Copilot 규칙 파일](../templates/copilot-instructions.md)을 `copilot-instructions.md`라는 이름으로 넣습니다. `[ ]` 칸은 기획서를 보고 채웁니다.
+1. 메이커에서 **AI ToolKit Settings** 창을 엽니다. 위쪽 **AI Lab** 메뉴나 오른쪽 위 AI 버튼에서 찾습니다.
+2. 왼쪽에서 **MCP 서버**를 누릅니다.
+3. **이용 약관**을 펼쳐 읽고 **동의**를 누릅니다. 만 14세 미만은 보호자와 함께 읽습니다. 동의하지 않으면 연결 버튼이 회색으로 남습니다.
+4. **MSW Maker MCP 사용**을 켭니다.
+5. **GitHub Copilot 연결** 옆의 **연결**을 누릅니다. 키를 물으면 3)번에서 복사한 키를 넣습니다.
+6. 버튼이 **연결 완료**로 바뀌었는지 봅니다.
 
-## 5) 연결 확인하기
+"MCP가 연결되어 있지 않습니다"라는 빨간 글이 남아 있어도 6)번 확인까지 해 봅니다.
 
-1. 메이커에서 월드를 열어 둔 채로 VS Code를 다시 시작합니다.
-2. Copilot 채팅을 열고 **Agent** 모드로 바꿉니다.
-3. API 키를 물어보면 입력합니다.
-4. **Tools** 목록에 `msw-maker-mcp`와 `msw-mcp`가 있는지 봅니다.
-5. 아래 문장을 보냅니다.
+> **주의**: 연결하면 폴더 안의 `.vscode/mcp.json` 파일에 내 API 키가 그대로 저장됩니다. 이 파일을 캡처하거나, 남에게 보내거나, 깃헙에 올리지 않습니다.
+
+## 5) AI 스킬 셋 연결하기
+
+1. 같은 창 왼쪽에서 **AI 스킬 셋**을 누릅니다.
+2. **기본 스킬 셋**의 **GitHub Copilot 연결** 옆 **연결**을 누릅니다.
+3. **연결 완료**로 바뀌었는지 봅니다.
+
+이걸 빼먹으면 Copilot이 맵에 물건을 놓지 못하고 직접 하라고 말합니다.
+
+## 6) 연결 확인하기
+
+1. 메이커와 월드는 켜 둡니다.
+2. VS Code를 모두 닫았다가 다시 켭니다.
+3. **File - Open Folder**로 2)번에서 고른 폴더를 엽니다. 폴더를 믿는지 물으면 신뢰한다고 답합니다.
+4. 왼쪽 목록 맨 위에 **내 월드 폴더 이름**이 보이고, 그 바로 아래에 `.vscode`와 `map`이 함께 보이는지 확인합니다. 아니면 폴더를 잘못 연 것입니다.
+5. Copilot 채팅에서 **+**로 새 채팅을 열고, **Agent** 모드인지 본 다음 아래 문장을 보냅니다. 도구 실행을 허용할지 물으면 이름이 `msw-maker-mcp`나 `msw-mcp`인지 보고 허용합니다.
 
 ```text
-MSW 도구로 지금 열린 월드의 맵과 엔티티 목록을 읽어서 알려 줘.
-아무것도 만들거나 고치지 마.
+두 가지를 해 줘. 파일이나 월드는 만들거나 고치지 말고, API 키는 출력하지 마.
+
+1. msw-maker-mcp 도구로 지금 메이커에 열린 월드의 맵과 엔티티 목록을 알려 줘.
+2. msw-mcp 도구로 TransformComponent가 무엇인지 찾아 한 문장으로 알려 줘.
 ```
+
+## 7) Copilot 규칙 넣기
+
+[Copilot 규칙](../templates/copilot-instructions.md)의 `[ ]` 칸을 기획서를 보고 채운 다음, 폴더의 `.github/copilot-instructions.md`에 넣습니다.
+
+- 파일이 이미 있으면 원래 있던 내용은 지우지 말고 맨 아래에 붙입니다.
+- 파일이 없으면 새로 만듭니다.
 
 ## 다음으로 가는 기준
 
-Copilot이 말한 목록이 메이커의 Hierarchy 창과 같으면 [3. 제작](03-build.md)으로 갑니다. 다르거나 도구가 안 보이면 [문제 해결](troubleshooting.md)을 봅니다.
+Copilot이 맵 이름과 TransformComponent 설명을 둘 다 말하면 [3. 제작](03-build.md)으로 갑니다. 하나라도 안 되면 [문제 해결](troubleshooting.md)을 봅니다.
