@@ -2,18 +2,25 @@
 
 ## 계정
 
-- [ ] 넥슨 계정으로 [메이플스토리 월드](https://maplestoryworlds.nexon.com/ko)에 로그인합니다.
-- [ ] 만 14세 미만이면 보호자 동의를 받습니다. 크리에이터 약관에도 [법정대리인 동의](https://m.nexon.com/terms/736)가 필요합니다.
+- [ ] [넥슨 홈페이지](https://www.nexon.com)에서 이메일로 가입합니다. 보호자 동의 화면이 나오면 보호자가 직접 본인인증을 합니다. 선생님이 대신할 수 없습니다.
+- [ ] 이미 넥슨 계정이 있으면 본인확인과 보호자 동의가 끝났는지 보호자와 확인합니다.
+- [ ] [메이플스토리 월드](https://maplestoryworlds.nexon.com/ko)에 로그인합니다. 만 14세 미만은 크리에이터 약관에도 [법정대리인 동의](https://m.nexon.com/terms/736)가 필요합니다.
 - [ ] 선생님께 Copilot 권한을 받은 깃헙 계정으로 로그인되는지 확인합니다.
 
-보호자 계정이나 친구 계정을 빌려 쓰지 않습니다.
+보호자 계정이나 친구 계정을 빌려 쓰지 않습니다. 나이를 다르게 적어 가입하지 않습니다.
 
 ## 프로그램
 
 - [ ] 메이플스토리 월드 클라이언트
-- [ ] [VS Code](https://code.visualstudio.com/) 최신 버전
-- [ ] VS Code 확장: GitHub Copilot Chat
-- [ ] VS Code 확장: mLua (MSW의 프로그래밍 언어인 mLua 파일을 안전하게 편집하는 데 씁니다)
+- [ ] [VS Code](https://code.visualstudio.com/) 최신 버전. 오른쪽 위에 **Update**가 보이면 눌러 업데이트합니다.
+- [ ] VS Code에서 깃헙 계정으로 로그인하고 Copilot 채팅 열기
+- [ ] [Node.js](https://nodejs.org/) LTS 버전. Copilot이 맵 파일을 읽고 고칠 때 씁니다.
+
+Node.js가 있는지 확인하는 방법: 윈도우 검색창에 `cmd`를 입력해 **명령 프롬프트**를 열고 아래를 입력합니다. `v`로 시작하는 숫자가 나오면 설치된 것입니다.
+
+```text
+node -v
+```
 
 ## 혼자 할지 팀으로 할지
 
